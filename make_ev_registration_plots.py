@@ -79,7 +79,12 @@ def _fmt_units(v: float) -> str:
     return f"{v/1000:.1f}k" if abs(v) >= 1000 else f"{v:.0f}"
 
 
-def _place_labels(ax, items, gap=11, x_off=10):
+def _right_ticks(ax):
+    """Unlabelled ticks on the right spine, styled like the left ones, as a scale for the labels placed there."""
+    ax.tick_params(axis="y", right=True, labelright=False)
+
+
+def _place_labels(ax, items, gap=11, x_off=14):
     """Labels to the right of the axes, each at the y of the band edge it belongs to.
 
     Labels are nudged apart (keeping the highest one exact) so they never overlap, and kept above the
@@ -105,7 +110,7 @@ def _place_labels(ax, items, gap=11, x_off=10):
         ax.annotate(item["text"], (1, item["y"]), xycoords=ax.get_yaxis_transform(), xytext=(x_off, dy),
                     textcoords="offset points", color=item["color"], fontsize=item.get("size", 8),
                     fontweight=item.get("weight", "normal"), va="center",
-                    arrowprops=dict(arrowstyle="-", color="#c8c8c8", lw=0.6, shrinkA=1, shrinkB=0))
+                    arrowprops=dict(arrowstyle="-", color="#c8c8c8", lw=0.6, shrinkA=1, shrinkB=5))
     return offsets
 
 
@@ -132,6 +137,7 @@ def plot_registrations(clean_dataset: pd.DataFrame, region: str, out: str):
     ax.set_ylim(0, 100)
     ax.yaxis.set_major_formatter(mtick.PercentFormatter())
     ax.set_ylabel("Share of new registrations")
+    _right_ticks(ax)
     _place_labels(ax, [
         dict(y=plugin_share.iloc[-1], text=f"{plugin_share.iloc[-1]:.0f}% plug-in", color="black", size=9,
              weight="bold"),
@@ -150,6 +156,7 @@ def plot_registrations(clean_dataset: pd.DataFrame, region: str, out: str):
         bottom += units[f].to_numpy()
     axv.yaxis.set_major_formatter(mtick.FuncFormatter(lambda v, _: f"{v/1000:g}k" if v else "0"))
     axv.set_ylabel("Units")
+    _right_ticks(axv)
 
     # Latest-quarter units, each at the top edge of its segment of the last bar
     latest = units.iloc[-1]
@@ -162,7 +169,7 @@ def plot_registrations(clean_dataset: pd.DataFrame, region: str, out: str):
     for k, (text, color) in enumerate([(f"{_fmt_units(total.iloc[-1])} total", "#777777"),
                                        (f"{last.year} Q{last.quarter}", "#999999")]):
         axv.annotate(text, (1, segment_top["Gasoline"]), xycoords=axv.get_yaxis_transform(),
-                     xytext=(10, offsets[0] + 11 * (k + 1)), textcoords="offset points", color=color,
+                     xytext=(14, offsets[0] + 11 * (k + 1)), textcoords="offset points", color=color,
                      fontsize=8, va="center")
 
     axv.xaxis.set_major_locator(mdates.YearLocator())
