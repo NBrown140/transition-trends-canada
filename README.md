@@ -6,7 +6,7 @@
 
 `poetry run python make_emissions_plots.py`
 
-`poetry run python make_ev_registration_plots.py`
+`poetry run python make_ev_registration_plots.py` (or pass a local copy of the StatCan zip as an argument if the download is blocked)
 
 
 # Global Greenhouse Gases
@@ -42,7 +42,11 @@ Per-country plots: [United States](plots/emissions/usa.png) · [China](plots/emi
 
 # Canadian New Vehicle Registrations
 
+How fast are electric vehicles replacing gasoline in new vehicle sales?
+- Top: share of new registrations by fuel type each quarter. The black line is the plug-in share (BEV + PHEV); the latest plug-in and BEV shares are labelled on the right.
+- Bottom: number of new registrations by fuel type, showing the seasonal swings and market cycles. The latest quarter's numbers are labelled on the right.
+
 ## Canada
-![canada](plots/new_vehicle_registrations/canada_fuel_types.png)
-![canada](plots/new_vehicle_registrations/canada_fuel_types_percentages.png)
-![canada](plots/new_vehicle_registrations/canada_evs_percentages.png)
+![canada](plots/new_vehicle_registrations/canada.png)
+
+Per-province plots: [Quebec](plots/new_vehicle_registrations/quebec.png) · [Ontario](plots/new_vehicle_registrations/ontario.png) · [British Columbia](plots/new_vehicle_registrations/britishcolumbia.png) · [Manitoba](plots/new_vehicle_registrations/manitoba.png) · [Saskatchewan](plots/new_vehicle_registrations/saskatchewan.png) · [New Brunswick](plots/new_vehicle_registrations/newbrunswick.png) · [Nova Scotia](plots/new_vehicle_registrations/novascotia.png) · [Prince Edward Island](plots/new_vehicle_registrations/princeedwardisland.png)
