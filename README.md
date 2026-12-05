@@ -8,6 +8,8 @@
 
 `poetry run python make_ev_registration_plots.py` (or pass a local copy of the StatCan zip as an argument if the download is blocked)
 
+`poetry run python make_ev_registration_plots_europe.py`
+
 
 # Global Greenhouse Gases
 
@@ -50,3 +52,16 @@ How fast are electric vehicles replacing gasoline in new vehicle sales?
 ![canada](plots/new_vehicle_registrations/canada.png)
 
 Per-province plots: [Quebec](plots/new_vehicle_registrations/quebec.png) · [Ontario](plots/new_vehicle_registrations/ontario.png) · [British Columbia](plots/new_vehicle_registrations/britishcolumbia.png) · [Manitoba](plots/new_vehicle_registrations/manitoba.png) · [Saskatchewan](plots/new_vehicle_registrations/saskatchewan.png) · [New Brunswick](plots/new_vehicle_registrations/newbrunswick.png) · [Nova Scotia](plots/new_vehicle_registrations/novascotia.png) · [Prince Edward Island](plots/new_vehicle_registrations/princeedwardisland.png)
+
+# European New Car Registrations
+
+The same view for Europe, from [Ember's Monthly EV Sales Data](https://ember-energy.org/data/monthly-ev-sales-data) (CC BY 4.0), which compiles national registration sources.
+- Passenger cars only (the Canadian data also includes pickups, vans and other light vehicles).
+- Monthly, unlike the quarterly Canadian data, so seasonal swings are larger (e.g. the UK's March and September plate-change peaks).
+- Hybrid (HEV) coverage varies: Denmark does not report hybrids separately, and the Netherlands only from 2024, when they move out of petrol (noted on those plots).
+- The EU-wide series starts in 2023 and the UK in mid-2018.
+
+## European Union
+![eu](plots/new_vehicle_registrations/europe/eu.png)
+
+Per-country plots: [Germany](plots/new_vehicle_registrations/europe/germany.png) · [France](plots/new_vehicle_registrations/europe/france.png) · [United Kingdom](plots/new_vehicle_registrations/europe/unitedkingdom.png) · [Spain](plots/new_vehicle_registrations/europe/spain.png) · [Netherlands](plots/new_vehicle_registrations/europe/netherlands.png) · [Denmark](plots/new_vehicle_registrations/europe/denmark.png) · [Norway](plots/new_vehicle_registrations/europe/norway.png)
