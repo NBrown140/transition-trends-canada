@@ -10,6 +10,8 @@
 
 `poetry run python make_ev_registration_plots_europe.py`
 
+`poetry run python make_ev_registration_plots_california.py` (or pass local copies of the CEC `LDV_Sales_and_Shares` and `New_ZEV_Sales` workbooks)
+
 
 # Global Greenhouse Gases
 
@@ -65,3 +67,11 @@ The same view for Europe, from [Ember's Monthly EV Sales Data](https://ember-ene
 ![eu](plots/new_vehicle_registrations/europe/eu.png)
 
 Per-country plots: [Germany](plots/new_vehicle_registrations/europe/germany.png) · [France](plots/new_vehicle_registrations/europe/france.png) · [United Kingdom](plots/new_vehicle_registrations/europe/unitedkingdom.png) · [Spain](plots/new_vehicle_registrations/europe/spain.png) · [Netherlands](plots/new_vehicle_registrations/europe/netherlands.png) · [Denmark](plots/new_vehicle_registrations/europe/denmark.png) · [Norway](plots/new_vehicle_registrations/europe/norway.png)
+
+# California New Vehicle Sales
+
+The same view for California, from the [California Energy Commission's ZEV statistics](https://www.energy.ca.gov/zevstats), which infer new light-duty sales from DMV registrations.
+- Only plug-in vehicles are broken down: BEV and PHEV. Gasoline, hybrids, diesel and hydrogen fuel cell vehicles are all shown together as non-plug-in.
+- Quarterly, like the Canadian data. The current year's quarters are preliminary and are revised until the year's last update.
+
+![california](plots/new_vehicle_registrations/usa/california.png)

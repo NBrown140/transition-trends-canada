@@ -63,6 +63,13 @@ jobs:
         source $VENV
         python make_ev_registration_plots_europe.py
 
+    - name: Create California Vehicle Sales plots
+      id: ev_california
+      continue-on-error: true
+      run: |
+        source $VENV
+        python make_ev_registration_plots_california.py
+
     - name: setup git config
       run: |
         # setup the username and email. I tend to use 'GitHub Actions Bot' with no email by default
@@ -80,7 +87,7 @@ jobs:
         fi
 
     - name: Fail if any plot step failed
-      if: steps.ghg.outcome == 'failure' || steps.emissions.outcome == 'failure' || steps.ev.outcome == 'failure' || steps.ev_europe.outcome == 'failure'
+      if: steps.ghg.outcome == 'failure' || steps.emissions.outcome == 'failure' || steps.ev.outcome == 'failure' || steps.ev_europe.outcome == 'failure' || steps.ev_california.outcome == 'failure'
       run: |
-        echo "GHG plots: ${{ steps.ghg.outcome }}, emissions plots: ${{ steps.emissions.outcome }}, vehicle registration plots: ${{ steps.ev.outcome }}, European vehicle registration plots: ${{ steps.ev_europe.outcome }}"
+        echo "GHG plots: ${{ steps.ghg.outcome }}, emissions plots: ${{ steps.emissions.outcome }}, vehicle registration plots: ${{ steps.ev.outcome }}, European vehicle registration plots: ${{ steps.ev_europe.outcome }}, California vehicle sales plots: ${{ steps.ev_california.outcome }}"
         exit 1
