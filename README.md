@@ -75,3 +75,23 @@ The same view for California, from the [California Energy Commission's ZEV stati
 - Quarterly, like the Canadian data. The current year's quarters are preliminary and are revised until the year's last update.
 
 ![california](plots/new_vehicle_registrations/usa/california.png)
+
+# World Electric Car Sales
+
+Electric car sales (BEV + PHEV) by market, from [Ember's Monthly EV Sales Data](https://ember-energy.org/data/monthly-ev-sales-data) (CC BY 4.0), which covers about 60 countries and estimates a world total. In 2025 the covered countries made up about 91% of global car sales and 96% of EV sales.
+- Top: EV share of new car sales per market each quarter; the black line is the world. Bottom: EVs sold per quarter, stacked by market.
+- Markets: China; Europe (incl. the UK, Türkiye and Ukraine); North America (US, Canada); East Asia (Japan, South Korea, Taiwan, Hong Kong); South Asia (India, Nepal); Southeast Asia (Indonesia, Thailand, Malaysia, Viet Nam, Singapore); Latin America (Brazil, Mexico, Chile, Colombia, Peru, Ecuador, Uruguay); Oceania (Australia, New Zealand).
+- "Rest of world" is Ember's world estimate minus those markets: countries Ember does not cover (e.g. Russia, the Gulf states, most of Africa) plus Israel and South Africa. It is shown in the sales bars only, since its make-up changes as countries' data starts.
+- Countries join their market when their data starts (most smaller European markets, Viet Nam and Singapore in 2023; Chile and New Zealand in 2024).
+- Passenger cars, except the United States (light vehicles, incl. pickups and SUVs). India's figures exclude two- and three-wheelers, where most of its electrification is.
+- The chart ends at the last quarter every covered country has reported, so a few late reporters (currently Canada, Taiwan, Ukraine and Bulgaria) hold it back a quarter or so.
+
+![world](plots/new_vehicle_registrations/world/world.png)
+
+Market size and drivetrain mix in one view, over the latest four quarters: each column's width is a market's total new car sales and its height is split by drivetrain, so each coloured area is that drivetrain's sales. Hybrids are only shown where countries report them. China does not, so its hybrids sit in combustion; most combustion in the US, Mexico and a few others is reported without a petrol/diesel split.
+
+![size vs mix](plots/new_vehicle_registrations/world/size_vs_mix.png)
+
+EV share over the latest 12 months for every country Ember covers:
+
+![countries](plots/new_vehicle_registrations/world/countries.png)
