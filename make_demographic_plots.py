@@ -29,6 +29,7 @@ REGIONS = [
     (124, "Canada", "canada"),
     (840, "United States", "usa"),
     (156, "China", "china"),
+    (643, "Russia", "russia"),
     (250, "France", "france"),
     (392, "Japan", "japan"),
     (356, "India", "india"),
@@ -195,7 +196,7 @@ def plot_country(df: pd.DataFrame, indicators: pd.DataFrame, name: str, year: in
 
 
 def plot_overview(wpp: pd.DataFrame, year: int, edition: int, out: Path):
-    fig, axes = plt.subplots(2, 4, figsize=(16, 9))
+    fig, axes = plt.subplots(3, 3, figsize=(14, 13))
     for ax, (loc_id, name, _) in zip(axes.flat, REGIONS):
         now, _, _ = draw_pyramid(ax, wpp[wpp["LocID"] == loc_id], year, compact=True)
         ax.set_title(f"{name}  ·  65+: {share(now, 65):.0f}%", loc="left", fontsize=11, color=INK)

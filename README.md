@@ -108,4 +108,4 @@ How old are populations, and how fast are they ageing? From the UN [World Popula
 
 ![overview](plots/population/overview.png)
 
-Per-country plots: [World](plots/population/world.png) · [Canada](plots/population/canada.png) · [United States](plots/population/usa.png) · [China](plots/population/china.png) · [France](plots/population/france.png) · [Japan](plots/population/japan.png) · [India](plots/population/india.png) · [Nigeria](plots/population/nigeria.png)
+Per-country plots: [World](plots/population/world.png) · [Canada](plots/population/canada.png) · [United States](plots/population/usa.png) · [China](plots/population/china.png) · [Russia](plots/population/russia.png) · [France](plots/population/france.png) · [Japan](plots/population/japan.png) · [India](plots/population/india.png) · [Nigeria](plots/population/nigeria.png)
