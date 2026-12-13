@@ -12,6 +12,8 @@
 
 `poetry run python make_ev_registration_plots_california.py` (or pass local copies of the CEC `LDV_Sales_and_Shares` and `New_ZEV_Sales` workbooks)
 
+`poetry run python make_demographic_plots.py` (or pass local copies of the WPP `PopulationByAge5GroupSex_Medium.csv.gz` and `Demographic_Indicators_Medium.csv.gz` files)
+
 
 # Global Greenhouse Gases
 
@@ -95,3 +97,15 @@ Market size and drivetrain mix in one view, over the latest four quarters: each 
 EV share over the latest 12 months for every country Ember covers:
 
 ![countries](plots/new_vehicle_registrations/world/countries.png)
+
+# Population Pyramids
+
+How old are populations, and how fast are they ageing? From the UN [World Population Prospects](https://population.un.org/wpp/) (CC BY 3.0 IGO), medium variant.
+- Bars: this year's population by 5-year age group, men on the left and women on the right, as a share of the total population (so countries and years of different sizes compare by shape).
+- Grey outline: 1975. Dashed outline: the UN's 2050 projection.
+- Per-country plots add two panels under the pyramid: total population and the fertility rate (children per woman) from 1950 to 2100, solid for UN estimates and dashed for projections. The dotted line is the replacement level of 2.1 children per woman, below which a population eventually shrinks without immigration.
+- The UN publishes a new edition every two years or so; years after the edition's base year (including the current year) are projections, so these change only when a new edition comes out.
+
+![overview](plots/population/overview.png)
+
+Per-country plots: [World](plots/population/world.png) · [Canada](plots/population/canada.png) · [United States](plots/population/usa.png) · [China](plots/population/china.png) · [France](plots/population/france.png) · [Japan](plots/population/japan.png) · [India](plots/population/india.png) · [Nigeria](plots/population/nigeria.png)

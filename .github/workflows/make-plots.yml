@@ -77,6 +77,13 @@ jobs:
         source $VENV
         python make_ev_sales_plots_world.py
 
+    - name: Create population pyramid plots
+      id: population
+      continue-on-error: true
+      run: |
+        source $VENV
+        python make_demographic_plots.py
+
     - name: setup git config
       run: |
         # setup the username and email. I tend to use 'GitHub Actions Bot' with no email by default
@@ -94,7 +101,7 @@ jobs:
         fi
 
     - name: Fail if any plot step failed
-      if: steps.ghg.outcome == 'failure' || steps.emissions.outcome == 'failure' || steps.ev.outcome == 'failure' || steps.ev_europe.outcome == 'failure' || steps.ev_california.outcome == 'failure' || steps.ev_world.outcome == 'failure'
+      if: steps.ghg.outcome == 'failure' || steps.emissions.outcome == 'failure' || steps.ev.outcome == 'failure' || steps.ev_europe.outcome == 'failure' || steps.ev_california.outcome == 'failure' || steps.ev_world.outcome == 'failure' || steps.population.outcome == 'failure'
       run: |
-        echo "GHG plots: ${{ steps.ghg.outcome }}, emissions plots: ${{ steps.emissions.outcome }}, vehicle registration plots: ${{ steps.ev.outcome }}, European vehicle registration plots: ${{ steps.ev_europe.outcome }}, California vehicle sales plots: ${{ steps.ev_california.outcome }}, world EV sales plots: ${{ steps.ev_world.outcome }}"
+        echo "GHG plots: ${{ steps.ghg.outcome }}, emissions plots: ${{ steps.emissions.outcome }}, vehicle registration plots: ${{ steps.ev.outcome }}, European vehicle registration plots: ${{ steps.ev_europe.outcome }}, California vehicle sales plots: ${{ steps.ev_california.outcome }}, world EV sales plots: ${{ steps.ev_world.outcome }}, population plots: ${{ steps.population.outcome }}"
         exit 1
